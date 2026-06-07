@@ -7,7 +7,7 @@
 # -----------------------------------------------------
 rule prodigal:
     input:
-        fasta="data/{sample}.fasta",
+        fasta=lambda wildcards: samples.loc[wildcards.sample, "path"],
     output:
         out="results/prodigal/{sample}.gff",
         faa="results/prodigal/{sample}.faa",
@@ -71,7 +71,7 @@ rule upimapi:
 # -----------------------------------------------------
 rule bakta:
     input:
-        fasta="data/{sample}.fasta",
+        fasta=lambda wildcards: samples.loc[wildcards.sample, "path"],
     output:
         outdir=directory("results/bakta/{sample}"),
         gff="results/bakta/{sample}/{sample}.gff3",
@@ -115,7 +115,7 @@ rule gtdbtk:
 # -----------------------------------------------------
 rule metaeuk:
     input:
-        fasta="data/{sample}.fasta",
+        fasta=lambda wildcards: samples.loc[wildcards.sample, "path"],
     output:
         proteins="results/metaeuk/{sample}.faa",
     log:

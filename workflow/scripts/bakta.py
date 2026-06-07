@@ -5,7 +5,6 @@ __copyright__ = "Copyright 2026, Rodolfo Brandão"
 __email__ = "rodolfobrandao88@gmail.com"
 __license__ = "MIT"
 
-from pathlib import Path
 from snakemake.shell import shell
 
 log = snakemake.log_fmt_shell(stdout=True, stderr=True)
@@ -18,7 +17,7 @@ proteins = snakemake.input.get("proteins", "")
 proteins_cmd = f"--proteins {proteins}" if proteins else ""
 
 outdir = snakemake.output.outdir
-prefix = Path(snakemake.input.fasta).stem
+prefix = snakemake.wildcards.sample
 
 shell(
     "bakta "

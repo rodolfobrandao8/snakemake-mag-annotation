@@ -16,7 +16,7 @@ db_path = snakemake.params.get("db_path", "")
 if db_path:
     os.environ["GTDBTK_DATA_PATH"] = db_path
 
-out_dir = Path(snakemake.output[0]).parent
+out_dir = Path(snakemake.output[0])
 
 extension = snakemake.params.get("extension", "fasta")
 

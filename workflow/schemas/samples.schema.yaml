@@ -8,9 +8,16 @@ properties:
   path:
     type: string
     description: path to the MAG FASTA file
+  domain:
+    type: string
+    enum:
+      - prok
+      - euk
+    description: sample domain
 
 required:
   - sample
   - path
+  - domain
 
 additionalProperties: True

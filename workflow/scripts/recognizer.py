@@ -37,3 +37,20 @@ shell(
     "{extra} "
     "{log}"
 )
+
+tsv = Path(snakemake.output.get("tsv", snakemake.output[0]))
+if not tsv.exists():
+    raise RuntimeError(
+        f"reCOGnizer did not create expected TSV output: {tsv}. "
+        f"Check the Snakemake log: {snakemake.log[0]}"
+    )
+
+with tsv.open() as handle:
+    lines = handle.readlines()
+
+data_rows = [line for line in lines[1:] if line.strip()]
+if not data_rows:
+    raise RuntimeError(
+        f"reCOGnizer TSV output has no non-empty data rows after the header: {tsv}. "
+        f"Check the Snakemake log: {snakemake.log[0]}"
+    )
