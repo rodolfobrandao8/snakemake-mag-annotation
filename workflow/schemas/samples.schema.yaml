@@ -8,9 +8,14 @@ properties:
   path:
     type: string
     description: path to the MAG FASTA file
+  domain:
+    type: string
+    enum: ["prok", "euk"]
+    description: domain of the organism (must be strictly 'prok' or 'euk')
 
 required:
   - sample
   - path
+  - domain
 
 additionalProperties: True

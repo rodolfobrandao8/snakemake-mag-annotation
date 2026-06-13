@@ -2,12 +2,31 @@
 # MAG ANNOTATION WORKFLOW                               #
 # ----------------------------------------------------- #
 
+# -----------------------------------------------------
+# Input Functions (Decisão Dinâmica Prok vs Euk)
+# -----------------------------------------------------
+def get_protein_fasta(wildcards):
+
+    domain = samples.loc[wildcards.sample, "domain"]
+    
+    if domain == "prok":
+        return f"results/prodigal/{wildcards.sample}.faa"
+    elif domain == "euk":
+        return f"results/metaeuk/{wildcards.sample}.faa"
+    else:
+        raise ValueError(f"Domínio desconhecido para a amostra {wildcards.sample}: {domain}")
+
+def get_fasta(wildcards):
+    caminho_relativo = samples.loc[wildcards.sample, "path"]
+    
+    return f"/home/argomes/data/meta/EST6/{caminho_relativo}"
+
 
 # Predict protein-coding genes using Prodigal
 # -----------------------------------------------------
 rule prodigal:
     input:
-        fasta="data/{sample}.fasta",
+        fasta=get_fasta,
     output:
         out="results/prodigal/{sample}.gff",
         faa="results/prodigal/{sample}.faa",
@@ -29,7 +48,7 @@ rule prodigal:
 # -----------------------------------------------------
 rule recognizer:
     input:
-        fasta=rules.prodigal.output.faa,
+        fasta=get_protein_fasta,
     output:
         tsv="results/recognizer/{sample}/reCOGnizer_results.tsv",
     log:
@@ -50,7 +69,7 @@ rule recognizer:
 # -----------------------------------------------------
 rule upimapi:
     input:
-        fasta=rules.prodigal.output.faa,
+        fasta=get_protein_fasta,
     output:
         outdir=directory("results/upimapi/{sample}"),
         results="results/upimapi/{sample}/uniprotinfo.tsv",
@@ -71,7 +90,7 @@ rule upimapi:
 # -----------------------------------------------------
 rule bakta:
     input:
-        fasta="data/{sample}.fasta",
+        fasta=get_fasta,
     output:
         outdir=directory("results/bakta/{sample}"),
         gff="results/bakta/{sample}/{sample}.gff3",
@@ -101,7 +120,7 @@ rule gtdbtk:
         "results/gtdbtk/gtdbtk.log",
     threads: config.get("threads", {}).get("high", 16)
     params:
-        db_path=config.get("gtdbtk", {}).get("data_dir", ""), # <-- Mudei de data_dir para db_path aqui
+        db_path=config.get("gtdbtk", {}).get("data_dir", ""), 
         extra=config.get("gtdbtk", {}).get("extra", "")
     message:
         """--- Running GTDB-Tk taxonomic classification for all MAGs."""
@@ -115,7 +134,7 @@ rule gtdbtk:
 # -----------------------------------------------------
 rule metaeuk:
     input:
-        fasta="data/{sample}.fasta",
+        fasta=get_fasta,
     output:
         proteins="results/metaeuk/{sample}.faa",
     log:

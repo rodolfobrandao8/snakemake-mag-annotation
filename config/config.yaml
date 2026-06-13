@@ -1,10 +1,10 @@
-sample_sheet: "config/samples.tsv"
+sample_sheet: "/home/argomes/data/meta/EST6/results/domain/EST6/annotation_samples_test.tsv"
 
 prodigal:
   extra: "-p meta -f gff"
 
 bakta:
-  db: "resources/bakta_db/db-light"
+  db: "resources/bakta_db/db"
   extra: "" 
 
 gtdbtk:
